@@ -31,67 +31,14 @@
       color: var(--text-dark);
       line-height: 1.55;
       font-size: 16px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* ลายเรขาคณิตและเส้นทองประยุกต์ตกแต่งมุมจอ */
-    .geo-corner {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.24;
-    }
-
-    .geo-top-right {
-      top: 0;
-      right: 0;
-      width: 210px;
-      height: 210px;
-    }
-
-    .geo-bottom-left {
-      bottom: 0;
-      left: 0;
-      width: 210px;
-      height: 210px;
-      transform: rotate(180deg);
     }
 
     header {
-      position: relative;
-      z-index: 1;
       background: linear-gradient(135deg, #9E7CC9 0%, #C5ACE6 55%, #E3D4F5 100%);
       color: #241033;
       padding: 1.4rem 1.25rem;
       text-align: center;
       border-bottom: 3px solid var(--accent-gold);
-      overflow: hidden;
-    }
-
-    .header-geo-left,
-    .header-geo-right {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 120px;
-      height: 120px;
-      opacity: 0.35;
-      pointer-events: none;
-    }
-
-    .header-geo-left {
-      left: 0;
-    }
-
-    .header-geo-right {
-      right: 0;
-      transform: translateY(-50%) scaleX(-1);
-    }
-
-    .header-content {
-      position: relative;
-      z-index: 2;
     }
 
     header h1 {
@@ -121,8 +68,6 @@
     }
 
     .container {
-      position: relative;
-      z-index: 1;
       width: 100%;
       max-width: 100%;
       margin: 0;
@@ -130,33 +75,20 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.97);
+      background: #FFFFFF;
       width: 100%;
       padding: 1.4rem 1.25rem 1.9rem;
       border-top: 4px solid var(--primary-lavender);
-    }
-
-    .card-header-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border-color);
     }
 
     .card-title {
       font-size: 1.18rem;
       font-weight: 700;
       color: var(--primary-deep);
-      margin: 0;
-    }
-
-    .geo-icon-inline {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
+      margin-top: 0;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .form-grid {
@@ -259,8 +191,6 @@
     .error { background-color: #FADBD8; color: #78281F; border: 1px solid #F5B7B1; }
 
     footer {
-      position: relative;
-      z-index: 1;
       text-align: center;
       padding: 1.35rem 1rem;
       color: #4A365C;
@@ -272,19 +202,6 @@
     @media (max-width: 600px) {
       body {
         font-size: 15px;
-      }
-
-      .geo-corner {
-        width: 130px;
-        height: 130px;
-        opacity: 0.18;
-      }
-
-      .header-geo-left,
-      .header-geo-right {
-        width: 56px;
-        height: 56px;
-        opacity: 0.25;
       }
 
       header {
@@ -319,18 +236,8 @@
         padding: 1.1rem 0.95rem 1.5rem;
       }
 
-      .card-header-wrap {
-        margin-bottom: 0.95rem;
-        padding-bottom: 0.45rem;
-      }
-
       .card-title {
         font-size: 1.02rem;
-      }
-
-      .geo-icon-inline {
-        width: 26px;
-        height: 26px;
       }
 
       .form-grid {
@@ -367,53 +274,16 @@
 </head>
 <body>
 
-<!-- ลายเรขาคณิตและเส้นทองมุมขวาบน -->
-<svg class="geo-corner geo-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <polygon points="200,0 200,140 60,0" stroke="#7E57C2" stroke-width="2" fill="#EDE7F6" fill-opacity="0.5"/>
-  <polygon points="200,0 200,100 100,0" stroke="#D4AC0D" stroke-width="2" fill="none"/>
-  <rect x="135" y="15" width="48" height="48" transform="rotate(45 159 39)" stroke="#6A1B9A" stroke-width="1.8" fill="none"/>
-  <path d="M90 0L200 110M120 0L200 80M150 0L200 50" stroke="#8E6BB8" stroke-width="1.4"/>
-</svg>
-
-<!-- ลายเรขาคณิตและเส้นทองมุมซ้ายล่าง -->
-<svg class="geo-corner geo-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <polygon points="200,0 200,140 60,0" stroke="#7E57C2" stroke-width="2" fill="#EDE7F6" fill-opacity="0.5"/>
-  <polygon points="200,0 200,100 100,0" stroke="#D4AC0D" stroke-width="2" fill="none"/>
-  <rect x="135" y="15" width="48" height="48" transform="rotate(45 159 39)" stroke="#6A1B9A" stroke-width="1.8" fill="none"/>
-  <path d="M90 0L200 110M120 0L200 80M150 0L200 50" stroke="#8E6BB8" stroke-width="1.4"/>
-</svg>
-
 <header>
-  <svg class="header-geo-left" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <polygon points="0,10 95,60 0,110" stroke="#5E35B1" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.25"/>
-    <polygon points="0,28 65,60 0,92" stroke="#D4AC0D" stroke-width="1.8" fill="none"/>
-    <circle cx="24" cy="60" r="6" stroke="#5E35B1" stroke-width="1.6"/>
-  </svg>
-
-  <svg class="header-geo-right" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <polygon points="0,10 95,60 0,110" stroke="#5E35B1" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.25"/>
-    <polygon points="0,28 65,60 0,92" stroke="#D4AC0D" stroke-width="1.8" fill="none"/>
-    <circle cx="24" cy="60" r="6" stroke="#5E35B1" stroke-width="1.6"/>
-  </svg>
-
-  <div class="header-content">
-    <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
-    <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
-    <p class="sub-office" style="font-size: 0.92rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
-    <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
-  </div>
+  <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
+  <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
+  <p class="sub-office" style="font-size: 0.92rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
+  <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
 </header>
 
 <div class="container">
   <div class="card">
-    <div class="card-header-wrap">
-      <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน</h2>
-      <svg class="geo-icon-inline" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="18" y="3" width="21" height="21" transform="rotate(45 18 3)" stroke="#6A1B9A" stroke-width="1.8" fill="#EDE7F6"/>
-        <rect x="18" y="9" width="12.7" height="12.7" transform="rotate(45 18 9)" stroke="#D4AC0D" stroke-width="1.6" fill="none"/>
-      </svg>
-    </div>
-
+    <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน</h2>
     <form id="surveyForm">
       <div class="form-grid">
         <div class="form-group full-width">
@@ -539,37 +409,43 @@
     const btn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMessage');
 
+    const d = parseNumberInput(document.getElementById('director').value);
+    const dep = parseNumberInput(document.getElementById('deputy').value);
+    const t = parseNumberInput(document.getElementById('teacher').value);
+    const g = parseNumberInput(document.getElementById('govEmp').value);
+    const c = parseNumberInput(document.getElementById('contract').value);
+    const total = d + dep + t + g + c;
+
     btn.disabled = true;
     btn.innerText = "กำลังบันทึกข้อมูล...";
     statusMsg.style.display = "none";
 
     const payload = {
       schoolName: schoolVal,
-      director: parseNumberInput(document.getElementById('director').value),
-      deputy: parseNumberInput(document.getElementById('deputy').value),
-      teacher: parseNumberInput(document.getElementById('teacher').value),
-      govEmp: parseNumberInput(document.getElementById('govEmp').value),
-      contract: parseNumberInput(document.getElementById('contract').value),
+      director: d,
+      deputy: dep,
+      teacher: t,
+      govEmp: g,
+      contract: c,
       coordinator: document.getElementById('coordinator').value
     };
 
     fetch(GAS_URL, {
       method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
       body: JSON.stringify(payload)
     })
-    .then(res => res.json())
-    .then(data => {
-      if (data.status === "success") {
-        statusMsg.className = "success";
-        statusMsg.innerText = `บันทึกข้อมูลของ ${payload.schoolName} เรียบร้อยแล้ว (รวม ${data.total} คน)`;
-        statusMsg.style.display = "block";
-        document.getElementById('surveyForm').reset();
-        calculateTotal();
-        checkSubmittedSchool();
-        loadSubmittedSchools();
-      } else {
-        throw new Error(data.message);
-      }
+    .then(() => {
+      statusMsg.className = "success";
+      statusMsg.innerText = `บันทึกข้อมูลของ ${payload.schoolName} เรียบร้อยแล้ว (รวม ${total.toLocaleString()} คน)`;
+      statusMsg.style.display = "block";
+      document.getElementById('surveyForm').reset();
+      calculateTotal();
+      checkSubmittedSchool();
+      setTimeout(loadSubmittedSchools, 1200);
     })
     .catch(err => {
       statusMsg.className = "error";
