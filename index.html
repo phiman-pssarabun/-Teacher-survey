@@ -7,13 +7,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-dark: #0B3B24;
-      --primary-main: #145A32;
-      --primary-light: #1E8449;
+      --primary-deep: #5B2C6F;
+      --primary-lavender: #8E6BB8;
+      --primary-soft: #B89FD9;
+      --bg-lavender: #F5F0FA;
+      --bg-tint: #EFE8F7;
       --accent-gold: #D4AC0D;
-      --bg-light: #F4F7F5;
-      --text-dark: #1C2833;
-      --border-color: #CBD5D0;
+      --accent-gold-soft: #FFF8DC;
+      --text-dark: #2C1E38;
+      --border-color: #D6C7E8;
     }
 
     * {
@@ -25,45 +27,102 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-light);
+      background-color: var(--bg-lavender);
       color: var(--text-dark);
       line-height: 1.6;
       font-size: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ลายกราฟฟิกดอกกล้วยไม้ตกแต่งมุมหน้าจอ */
+    .orchid-corner {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+    }
+
+    .orchid-top-right {
+      top: -20px;
+      right: -25px;
+      width: 240px;
+      height: 240px;
+    }
+
+    .orchid-bottom-left {
+      bottom: -20px;
+      left: -25px;
+      width: 250px;
+      height: 250px;
+      transform: rotate(180deg);
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
-      color: #FFFFFF;
-      padding: 1.75rem 1.25rem;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, #9B79C9 0%, #C3A8E6 55%, #DFCEF2 100%);
+      color: #2A143B;
+      padding: 1.85rem 1.25rem;
       text-align: center;
       border-bottom: 4px solid var(--accent-gold);
+      overflow: hidden;
+    }
+
+    .header-orchid-left,
+    .header-orchid-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 145px;
+      height: 145px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .header-orchid-left {
+      left: -12px;
+    }
+
+    .header-orchid-right {
+      right: -12px;
+      transform: translateY(-50%) scaleX(-1);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 700;
       line-height: 1.4;
+      color: #241033;
     }
 
     header p {
       margin: 0.4rem 0 0;
-      font-size: 1rem;
-      color: #E8F8F5;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: #3B1E54;
     }
 
     .badge-date {
       display: inline-block;
-      margin-top: 0.8rem;
-      background-color: rgba(255, 255, 255, 0.14);
-      border: 1px solid var(--accent-gold);
-      color: #F9E79F;
-      padding: 0.35rem 1.1rem;
+      margin-top: 0.85rem;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--accent-gold);
+      color: var(--primary-deep);
+      padding: 0.35rem 1.2rem;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 100%;
       margin: 0;
@@ -71,20 +130,33 @@
     }
 
     .card {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
       width: 100%;
       padding: 1.5rem 1.25rem 2rem;
-      border-top: 4px solid var(--primary-main);
+      border-top: 4px solid var(--primary-lavender);
+    }
+
+    .card-header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .card-title {
       font-size: 1.2rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      margin-top: 0;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border-color);
+      color: var(--primary-deep);
+      margin: 0;
+    }
+
+    .orchid-icon-inline {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
     }
 
     .form-grid {
@@ -105,7 +177,7 @@
     label {
       font-weight: 600;
       margin-bottom: 0.4rem;
-      color: var(--primary-dark);
+      color: var(--primary-deep);
       font-size: 1rem;
     }
 
@@ -120,44 +192,44 @@
 
     select:focus, input[type="text"]:focus {
       outline: none;
-      border-color: var(--primary-light);
-      box-shadow: inset 0 0 0 1px var(--primary-light);
+      border-color: var(--primary-lavender);
+      box-shadow: inset 0 0 0 1px var(--primary-lavender);
     }
 
     .submitted-alert {
       display: none;
       margin-top: 0.55rem;
       padding: 0.7rem 0.9rem;
-      background-color: #FEF9E7;
-      border-left: 4px solid #D4AC0D;
-      color: #7D6608;
+      background-color: var(--accent-gold-soft);
+      border-left: 4px solid var(--accent-gold);
+      color: #6E5100;
       font-size: 0.95rem;
       font-weight: 600;
     }
 
     .total-box {
-      background-color: #E9F7EF;
-      border: 1px solid #A9DFBF;
+      background-color: var(--bg-tint);
+      border: 1px solid var(--primary-soft);
       padding: 1rem 1.15rem;
       margin-top: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--primary-deep);
       font-size: 1.1rem;
     }
 
     .total-number {
       font-size: 1.45rem;
-      color: var(--primary-light);
+      color: var(--primary-deep);
     }
 
     .btn-submit {
       width: 100%;
       margin-top: 1.25rem;
       padding: 0.95rem 1rem;
-      background-color: var(--primary-main);
+      background: linear-gradient(90deg, #7D5BA6 0%, #633E91 100%);
       color: #FFFFFF;
       border: none;
       font-size: 1.1rem;
@@ -166,11 +238,11 @@
     }
 
     .btn-submit:hover {
-      background-color: var(--primary-dark);
+      background: linear-gradient(90deg, #6A4994 0%, #4E2E75 100%);
     }
 
     .btn-submit:disabled {
-      background-color: #95A5A6;
+      background: #A99BB8;
       cursor: not-allowed;
     }
 
@@ -183,21 +255,35 @@
       font-size: 1rem;
     }
 
-    .success { background-color: #D4EFDF; color: #145A32; border: 1px solid #A9DFBF; }
+    .success { background-color: #EDE7F6; color: #4A148C; border: 1px solid #B39DDB; }
     .error { background-color: #FADBD8; color: #78281F; border: 1px solid #F5B7B1; }
 
     footer {
+      position: relative;
+      z-index: 1;
       text-align: center;
       padding: 1.5rem 1rem;
-      color: #566573;
+      color: #4A365C;
       font-size: 0.92rem;
-      background-color: #E8EEEB;
-      border-top: 1px solid var(--border-color);
+      background-color: #E6DDF2;
+      border-top: 2px solid var(--primary-soft);
     }
 
     @media (max-width: 600px) {
       body {
         font-size: 15px;
+      }
+
+      .orchid-corner {
+        width: 160px;
+        height: 160px;
+      }
+
+      .header-orchid-left,
+      .header-orchid-right {
+        width: 95px;
+        height: 95px;
+        opacity: 0.3;
       }
 
       header {
@@ -222,7 +308,7 @@
       }
 
       .card-title {
-        font-size: 1.1rem;
+        font-size: 1.08rem;
       }
 
       label {
@@ -252,16 +338,116 @@
 </head>
 <body>
 
+<!-- ลายกราฟฟิกดอกกล้วยไม้ตกแต่งพื้นหลังมุมจอ -->
+<svg class="orchid-corner orchid-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M25 175C65 130 115 80 175 25" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M85 115C75 95 78 75 92 62" stroke="#7E57C2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M125 75C142 82 158 78 170 65" stroke="#7E57C2" stroke-width="2" stroke-linecap="round"/>
+  <!-- ดอกกล้วยไม้ดอกที่ 1 -->
+  <g transform="translate(102, 55)">
+    <ellipse cx="0" cy="-18" rx="11" ry="18" fill="#B39DDB"/>
+    <ellipse cx="-18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
+    <ellipse cx="18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
+    <ellipse cx="-12" cy="15" rx="12" ry="16" fill="#9575CD"/>
+    <ellipse cx="12" cy="15" rx="12" ry="16" fill="#9575CD"/>
+    <path d="M0 2C-6 10 -4 20 0 22C4 20 6 10 0 2Z" fill="#D4AC0D"/>
+    <circle cx="0" cy="0" r="4" fill="#6A1B9A"/>
+  </g>
+  <!-- ดอกกล้วยไม้ดอกที่ 2 -->
+  <g transform="translate(162, 58) scale(0.85)">
+    <ellipse cx="0" cy="-18" rx="11" ry="18" fill="#B39DDB"/>
+    <ellipse cx="-18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
+    <ellipse cx="18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
+    <ellipse cx="-12" cy="15" rx="12" ry="16" fill="#9575CD"/>
+    <ellipse cx="12" cy="15" rx="12" ry="16" fill="#9575CD"/>
+    <path d="M0 2C-6 10 -4 20 0 22C4 20 6 10 0 2Z" fill="#D4AC0D"/>
+    <circle cx="0" cy="0" r="4" fill="#6A1B9A"/>
+  </g>
+</svg>
+
+<svg class="orchid-corner orchid-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M25 175C65 130 115 80 175 25" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(115, 70)">
+    <ellipse cx="0" cy="-18" rx="11" ry="18" fill="#B39DDB"/>
+    <ellipse cx="-18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
+    <ellipse cx="18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
+    <ellipse cx="-12" cy="15" rx="12" ry="16" fill="#9575CD"/>
+    <ellipse cx="12" cy="15" rx="12" ry="16" fill="#9575CD"/>
+    <path d="M0 2C-6 10 -4 20 0 22C4 20 6 10 0 2Z" fill="#D4AC0D"/>
+    <circle cx="0" cy="0" r="4" fill="#6A1B9A"/>
+  </g>
+</svg>
+
 <header>
-  <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
-  <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
-  <p style="font-size: 0.95rem; opacity: 0.92;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
-  <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
+  <!-- ลายดอกกล้วยไม้ด้านข้างส่วนหัว -->
+  <svg class="header-orchid-left" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M15 125C45 95 75 60 115 20" stroke="#5E35B1" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(65, 48)">
+      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
+      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
+      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    </g>
+    <g transform="translate(102, 42) scale(0.78)">
+      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
+      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
+      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    </g>
+  </svg>
+
+  <svg class="header-orchid-right" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M15 125C45 95 75 60 115 20" stroke="#5E35B1" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(65, 48)">
+      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
+      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
+      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    </g>
+    <g transform="translate(102, 42) scale(0.78)">
+      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
+      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
+      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
+      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
+      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    </g>
+  </svg>
+
+  <div class="header-content">
+    <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
+    <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
+    <p style="font-size: 0.95rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
+    <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
+  </div>
 </header>
 
 <div class="container">
   <div class="card">
-    <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน (แยกตามประเภทบุคลากร)</h2>
+    <div class="card-header-wrap">
+      <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน (แยกตามประเภทบุคลากร)</h2>
+      <!-- ไอคอนดอกกล้วยไม้ข้างหัวข้อฟอร์ม -->
+      <svg class="orchid-icon-inline" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="24" cy="11" rx="6.5" ry="9.5" fill="#9575CD"/>
+        <ellipse cx="12" cy="21" rx="9.5" ry="6.5" fill="#BA68C8"/>
+        <ellipse cx="36" cy="21" rx="9.5" ry="6.5" fill="#BA68C8"/>
+        <ellipse cx="16" cy="34" rx="7" ry="9" fill="#7E57C2"/>
+        <ellipse cx="32" cy="34" rx="7" ry="9" fill="#7E57C2"/>
+        <path d="M24 23C20.5 28 22 35 24 37C26 35 27.5 28 24 23Z" fill="#D4AC0D"/>
+        <circle cx="24" cy="22" r="3" fill="#4A148C"/>
+      </svg>
+    </div>
+
     <form id="surveyForm">
       <div class="form-grid">
         <div class="form-group full-width">
