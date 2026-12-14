@@ -7,14 +7,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-deep: #5B2C6F;
+      --primary-deep: #532669;
       --primary-lavender: #8E6BB8;
       --primary-soft: #B89FD9;
-      --bg-lavender: #F5F0FA;
+      --bg-lavender: #F6F1FB;
       --bg-tint: #EFE8F7;
       --accent-gold: #D4AC0D;
       --accent-gold-soft: #FFF8DC;
-      --text-dark: #2C1E38;
+      --text-dark: #2A1A36;
       --border-color: #D6C7E8;
     }
 
@@ -29,43 +29,43 @@
       padding: 0;
       background-color: var(--bg-lavender);
       color: var(--text-dark);
-      line-height: 1.6;
+      line-height: 1.55;
       font-size: 16px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* ลายกราฟฟิกดอกกล้วยไม้ตกแต่งมุมหน้าจอ */
+    /* กราฟฟิกดอกกล้วยไม้สมจริงตกแต่งมุมจอ */
     .orchid-corner {
       position: fixed;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.22;
+      opacity: 0.24;
     }
 
     .orchid-top-right {
-      top: -20px;
-      right: -25px;
-      width: 240px;
-      height: 240px;
+      top: -15px;
+      right: -20px;
+      width: 230px;
+      height: 230px;
     }
 
     .orchid-bottom-left {
-      bottom: -20px;
-      left: -25px;
-      width: 250px;
-      height: 250px;
+      bottom: -15px;
+      left: -20px;
+      width: 240px;
+      height: 240px;
       transform: rotate(180deg);
     }
 
     header {
       position: relative;
       z-index: 1;
-      background: linear-gradient(135deg, #9B79C9 0%, #C3A8E6 55%, #DFCEF2 100%);
-      color: #2A143B;
-      padding: 1.85rem 1.25rem;
+      background: linear-gradient(135deg, #9E7CC9 0%, #C5ACE6 55%, #E3D4F5 100%);
+      color: #241033;
+      padding: 1.45rem 1.25rem;
       text-align: center;
-      border-bottom: 4px solid var(--accent-gold);
+      border-bottom: 3px solid var(--accent-gold);
       overflow: hidden;
     }
 
@@ -74,18 +74,18 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 145px;
-      height: 145px;
-      opacity: 0.42;
+      width: 132px;
+      height: 132px;
+      opacity: 0.5;
       pointer-events: none;
     }
 
     .header-orchid-left {
-      left: -12px;
+      left: -8px;
     }
 
     .header-orchid-right {
-      right: -12px;
+      right: -8px;
       transform: translateY(-50%) scaleX(-1);
     }
 
@@ -96,27 +96,27 @@
 
     header h1 {
       margin: 0;
-      font-size: 1.48rem;
+      font-size: 1.42rem;
       font-weight: 700;
-      line-height: 1.4;
-      color: #241033;
+      line-height: 1.35;
+      color: #220E30;
     }
 
     header p {
-      margin: 0.4rem 0 0;
-      font-size: 1.02rem;
+      margin: 0.25rem 0 0;
+      font-size: 0.98rem;
       font-weight: 500;
-      color: #3B1E54;
+      color: #3A1C52;
     }
 
     .badge-date {
       display: inline-block;
-      margin-top: 0.85rem;
+      margin-top: 0.6rem;
       background-color: #FFFFFF;
       border: 1.5px solid var(--accent-gold);
       color: var(--primary-deep);
-      padding: 0.35rem 1.2rem;
-      font-size: 0.95rem;
+      padding: 0.25rem 1.05rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
@@ -130,9 +130,9 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       width: 100%;
-      padding: 1.5rem 1.25rem 2rem;
+      padding: 1.4rem 1.25rem 1.9rem;
       border-top: 4px solid var(--primary-lavender);
     }
 
@@ -141,28 +141,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
       border-bottom: 1px solid var(--border-color);
     }
 
     .card-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--primary-deep);
       margin: 0;
     }
 
     .orchid-icon-inline {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.15rem;
+      gap: 1.1rem;
     }
 
     .form-group {
@@ -176,13 +176,13 @@
 
     label {
       font-weight: 600;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       color: var(--primary-deep);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     select, input[type="text"] {
-      padding: 0.78rem 0.9rem;
+      padding: 0.75rem 0.9rem;
       border: 1px solid var(--border-color);
       font-size: 1rem;
       background-color: #FFFFFF;
@@ -198,41 +198,41 @@
 
     .submitted-alert {
       display: none;
-      margin-top: 0.55rem;
-      padding: 0.7rem 0.9rem;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.85rem;
       background-color: var(--accent-gold-soft);
       border-left: 4px solid var(--accent-gold);
       color: #6E5100;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
     }
 
     .total-box {
       background-color: var(--bg-tint);
       border: 1px solid var(--primary-soft);
-      padding: 1rem 1.15rem;
-      margin-top: 1.5rem;
+      padding: 0.95rem 1.1rem;
+      margin-top: 1.4rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
       color: var(--primary-deep);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
     }
 
     .total-number {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--primary-deep);
     }
 
     .btn-submit {
       width: 100%;
-      margin-top: 1.25rem;
-      padding: 0.95rem 1rem;
+      margin-top: 1.15rem;
+      padding: 0.9rem 1rem;
       background: linear-gradient(90deg, #7D5BA6 0%, #633E91 100%);
       color: #FFFFFF;
       border: none;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -248,11 +248,11 @@
 
     #statusMessage {
       display: none;
-      padding: 0.95rem 1rem;
+      padding: 0.9rem 1rem;
       margin-top: 1rem;
       text-align: center;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .success { background-color: #EDE7F6; color: #4A148C; border: 1px solid #B39DDB; }
@@ -262,172 +262,230 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      padding: 1.5rem 1rem;
+      padding: 1.35rem 1rem;
       color: #4A365C;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background-color: #E6DDF2;
       border-top: 2px solid var(--primary-soft);
     }
 
+    /* ปรับบนมือถือให้แบนเนอร์กระชับ ไม่กินพื้นที่ครึ่งจอ */
     @media (max-width: 600px) {
       body {
         font-size: 15px;
       }
 
       .orchid-corner {
-        width: 160px;
-        height: 160px;
+        width: 145px;
+        height: 145px;
+        opacity: 0.18;
       }
 
       .header-orchid-left,
       .header-orchid-right {
-        width: 95px;
-        height: 95px;
-        opacity: 0.3;
+        width: 68px;
+        height: 68px;
+        opacity: 0.28;
       }
 
       header {
-        padding: 1.4rem 1rem;
+        padding: 0.85rem 0.75rem;
+        border-bottom-width: 2.5px;
       }
 
       header h1 {
-        font-size: 1.25rem;
+        font-size: 1.08rem;
+        line-height: 1.3;
       }
 
       header p {
-        font-size: 0.95rem;
+        margin-top: 0.15rem;
+        font-size: 0.82rem;
+        line-height: 1.35;
+      }
+
+      header .sub-office {
+        display: none;
       }
 
       .badge-date {
-        font-size: 0.88rem;
-        padding: 0.3rem 0.9rem;
+        margin-top: 0.4rem;
+        font-size: 0.78rem;
+        padding: 0.18rem 0.75rem;
       }
 
       .card {
-        padding: 1.25rem 1rem 1.75rem;
+        padding: 1.1rem 0.95rem 1.5rem;
+      }
+
+      .card-header-wrap {
+        margin-bottom: 0.95rem;
+        padding-bottom: 0.45rem;
       }
 
       .card-title {
-        font-size: 1.08rem;
+        font-size: 1.02rem;
+      }
+
+      .orchid-icon-inline {
+        width: 30px;
+        height: 30px;
+      }
+
+      .form-grid {
+        gap: 0.9rem;
       }
 
       label {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
+        margin-bottom: 0.25rem;
       }
 
       select, input[type="text"] {
-        font-size: 1rem;
-        padding: 0.72rem 0.8rem;
+        font-size: 0.98rem;
+        padding: 0.65rem 0.75rem;
       }
 
       .total-box {
-        font-size: 1rem;
-        padding: 0.9rem 1rem;
+        font-size: 0.98rem;
+        padding: 0.8rem 0.9rem;
+        margin-top: 1.15rem;
       }
 
       .total-number {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
       }
 
       .btn-submit {
-        font-size: 1.05rem;
-        padding: 0.9rem;
+        font-size: 1.02rem;
+        padding: 0.82rem;
+        margin-top: 1rem;
       }
     }
   </style>
 </head>
 <body>
 
-<!-- ลายกราฟฟิกดอกกล้วยไม้ตกแต่งพื้นหลังมุมจอ -->
-<svg class="orchid-corner orchid-top-right" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M25 175C65 130 115 80 175 25" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/>
-  <path d="M85 115C75 95 78 75 92 62" stroke="#7E57C2" stroke-width="2" stroke-linecap="round"/>
-  <path d="M125 75C142 82 158 78 170 65" stroke="#7E57C2" stroke-width="2" stroke-linecap="round"/>
-  <!-- ดอกกล้วยไม้ดอกที่ 1 -->
-  <g transform="translate(102, 55)">
-    <ellipse cx="0" cy="-18" rx="11" ry="18" fill="#B39DDB"/>
-    <ellipse cx="-18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
-    <ellipse cx="18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
-    <ellipse cx="-12" cy="15" rx="12" ry="16" fill="#9575CD"/>
-    <ellipse cx="12" cy="15" rx="12" ry="16" fill="#9575CD"/>
-    <path d="M0 2C-6 10 -4 20 0 22C4 20 6 10 0 2Z" fill="#D4AC0D"/>
-    <circle cx="0" cy="0" r="4" fill="#6A1B9A"/>
+<svg style="position:fixed;width:0;height:0;overflow:hidden;" aria-hidden="true">
+  <defs>
+    <!-- ไล่สีกลีบดอกกล้วยไม้สมจริง -->
+    <radialGradient id="orchidPetalLight" cx="35%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#F3E5F5"/>
+      <stop offset="45%" stop-color="#CE93D8"/>
+      <stop offset="100%" stop-color="#8E24AA"/>
+    </radialGradient>
+    <radialGradient id="orchidPetalDeep" cx="40%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#D1C4E9"/>
+      <stop offset="55%" stop-color="#9575CD"/>
+      <stop offset="100%" stop-color="#5E35B1"/>
+    </radialGradient>
+    <radialGradient id="orchidLipGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="45%" stop-color="#FBC02D"/>
+      <stop offset="100%" stop-color="#8E24AA"/>
+    </radialGradient>
+    <linearGradient id="orchidStemGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A7C59"/>
+      <stop offset="100%" stop-color="#6B9E78"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ช่อดอกกล้วยไม้ตกแต่งมุมขวาบน -->
+<svg class="orchid-corner orchid-top-right" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M20 200C58 152 110 98 185 28" stroke="url(#orchidStemGrad)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 132C62 112 64 86 80 70" stroke="url(#orchidStemGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M126 84C146 88 164 80 176 64" stroke="url(#orchidStemGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- ดอกใหญ่หลัก -->
+  <g transform="translate(96, 60)">
+    <ellipse cx="0" cy="-22" rx="12" ry="22" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.7"/>
+    <ellipse cx="-22" cy="-5" rx="21" ry="13" transform="rotate(-8 -22 -5)" fill="url(#orchidPetalDeep)" stroke="#5E35B1" stroke-width="0.7"/>
+    <ellipse cx="22" cy="-5" rx="21" ry="13" transform="rotate(8 22 -5)" fill="url(#orchidPetalDeep)" stroke="#5E35B1" stroke-width="0.7"/>
+    <ellipse cx="-14" cy="18" rx="13" ry="19" transform="rotate(18 -14 18)" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.7"/>
+    <ellipse cx="14" cy="18" rx="13" ry="19" transform="rotate(-18 14 18)" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.7"/>
+    <!-- เส้นกลีบดอก -->
+    <path d="M0 -4V-36M-4 -2L-34 -7M4 -2L34 -7M-3 3L-20 30M3 3L20 30" stroke="#6A1B9A" stroke-width="0.65" stroke-opacity="0.45"/>
+    <!-- ปากดอกกล้วยไม้ -->
+    <path d="M0 1C-8 9 -7 24 0 28C7 24 8 9 0 1Z" fill="url(#orchidLipGrad)" stroke="#6A1B9A" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="4.5" fill="#4A148C"/>
+    <circle cx="-1.5" cy="-1" r="1.5" fill="#FFF176"/>
+    <circle cx="1.5" cy="-1" r="1.5" fill="#FFF176"/>
   </g>
-  <!-- ดอกกล้วยไม้ดอกที่ 2 -->
-  <g transform="translate(162, 58) scale(0.85)">
-    <ellipse cx="0" cy="-18" rx="11" ry="18" fill="#B39DDB"/>
-    <ellipse cx="-18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
-    <ellipse cx="18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
-    <ellipse cx="-12" cy="15" rx="12" ry="16" fill="#9575CD"/>
-    <ellipse cx="12" cy="15" rx="12" ry="16" fill="#9575CD"/>
-    <path d="M0 2C-6 10 -4 20 0 22C4 20 6 10 0 2Z" fill="#D4AC0D"/>
-    <circle cx="0" cy="0" r="4" fill="#6A1B9A"/>
+  <!-- ดอกรองด้านขวาบน -->
+  <g transform="translate(174, 54) scale(0.76)">
+    <ellipse cx="0" cy="-22" rx="12" ry="22" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.8"/>
+    <ellipse cx="-22" cy="-5" rx="21" ry="13" fill="url(#orchidPetalDeep)" stroke="#5E35B1" stroke-width="0.8"/>
+    <ellipse cx="22" cy="-5" rx="21" ry="13" fill="url(#orchidPetalDeep)" stroke="#5E35B1" stroke-width="0.8"/>
+    <ellipse cx="-14" cy="18" rx="13" ry="19" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.8"/>
+    <ellipse cx="14" cy="18" rx="13" ry="19" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.8"/>
+    <path d="M0 1C-8 9 -7 24 0 28C7 24 8 9 0 1Z" fill="url(#orchidLipGrad)" stroke="#6A1B9A" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="4.5" fill="#4A148C"/>
   </g>
 </svg>
 
-<svg class="orchid-corner orchid-bottom-left" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M25 175C65 130 115 80 175 25" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/>
-  <g transform="translate(115, 70)">
-    <ellipse cx="0" cy="-18" rx="11" ry="18" fill="#B39DDB"/>
-    <ellipse cx="-18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
-    <ellipse cx="18" cy="-4" rx="17" ry="11" fill="#CE93D8"/>
-    <ellipse cx="-12" cy="15" rx="12" ry="16" fill="#9575CD"/>
-    <ellipse cx="12" cy="15" rx="12" ry="16" fill="#9575CD"/>
-    <path d="M0 2C-6 10 -4 20 0 22C4 20 6 10 0 2Z" fill="#D4AC0D"/>
-    <circle cx="0" cy="0" r="4" fill="#6A1B9A"/>
+<!-- ช่อดอกกล้วยไม้ตกแต่งมุมซ้ายล่าง -->
+<svg class="orchid-corner orchid-bottom-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M20 200C58 152 110 98 185 28" stroke="url(#orchidStemGrad)" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(115, 72)">
+    <ellipse cx="0" cy="-22" rx="12" ry="22" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.7"/>
+    <ellipse cx="-22" cy="-5" rx="21" ry="13" fill="url(#orchidPetalDeep)" stroke="#5E35B1" stroke-width="0.7"/>
+    <ellipse cx="22" cy="-5" rx="21" ry="13" fill="url(#orchidPetalDeep)" stroke="#5E35B1" stroke-width="0.7"/>
+    <ellipse cx="-14" cy="18" rx="13" ry="19" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.7"/>
+    <ellipse cx="14" cy="18" rx="13" ry="19" fill="url(#orchidPetalLight)" stroke="#7B1FA2" stroke-width="0.7"/>
+    <path d="M0 1C-8 9 -7 24 0 28C7 24 8 9 0 1Z" fill="url(#orchidLipGrad)" stroke="#6A1B9A" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="4.5" fill="#4A148C"/>
   </g>
 </svg>
 
 <header>
-  <!-- ลายดอกกล้วยไม้ด้านข้างส่วนหัว -->
   <svg class="header-orchid-left" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M15 125C45 95 75 60 115 20" stroke="#5E35B1" stroke-width="2.5" stroke-linecap="round"/>
-    <g transform="translate(65, 48)">
-      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
-      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
-      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    <path d="M12 126C42 96 74 62 114 22" stroke="#4E7A58" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(64, 50)">
+      <ellipse cx="0" cy="-16" rx="9" ry="16" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+      <ellipse cx="-16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.7"/>
+      <ellipse cx="16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.7"/>
+      <ellipse cx="-10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+      <ellipse cx="10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+      <path d="M0 1C-6 7 -5 18 0 21C5 18 6 7 0 1Z" fill="url(#orchidLipGrad)" stroke="#4A148C" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="3.5" fill="#311B92"/>
     </g>
-    <g transform="translate(102, 42) scale(0.78)">
-      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
-      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
-      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    <g transform="translate(104, 42) scale(0.72)">
+      <ellipse cx="0" cy="-16" rx="9" ry="16" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.8"/>
+      <ellipse cx="-16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.8"/>
+      <ellipse cx="16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.8"/>
+      <ellipse cx="-10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.8"/>
+      <ellipse cx="10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.8"/>
+      <path d="M0 1C-6 7 -5 18 0 21C5 18 6 7 0 1Z" fill="url(#orchidLipGrad)" stroke="#4A148C" stroke-width="0.9"/>
+      <circle cx="0" cy="0" r="3.5" fill="#311B92"/>
     </g>
   </svg>
 
   <svg class="header-orchid-right" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M15 125C45 95 75 60 115 20" stroke="#5E35B1" stroke-width="2.5" stroke-linecap="round"/>
-    <g transform="translate(65, 48)">
-      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
-      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
-      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    <path d="M12 126C42 96 74 62 114 22" stroke="#4E7A58" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(64, 50)">
+      <ellipse cx="0" cy="-16" rx="9" ry="16" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+      <ellipse cx="-16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.7"/>
+      <ellipse cx="16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.7"/>
+      <ellipse cx="-10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+      <ellipse cx="10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+      <path d="M0 1C-6 7 -5 18 0 21C5 18 6 7 0 1Z" fill="url(#orchidLipGrad)" stroke="#4A148C" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="3.5" fill="#311B92"/>
     </g>
-    <g transform="translate(102, 42) scale(0.78)">
-      <ellipse cx="0" cy="-15" rx="9" ry="15" fill="#7E57C2"/>
-      <ellipse cx="-15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="15" cy="-3" rx="14" ry="9" fill="#9C27B0"/>
-      <ellipse cx="-10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <ellipse cx="10" cy="12" rx="10" ry="13" fill="#673AB7"/>
-      <path d="M0 2C-5 8 -3 16 0 18C3 16 5 8 0 2Z" fill="#F1C40F"/>
-      <circle cx="0" cy="0" r="3.5" fill="#4A148C"/>
+    <g transform="translate(104, 42) scale(0.72)">
+      <ellipse cx="0" cy="-16" rx="9" ry="16" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.8"/>
+      <ellipse cx="-16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.8"/>
+      <ellipse cx="16" cy="-4" rx="15" ry="9.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.8"/>
+      <ellipse cx="-10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.8"/>
+      <ellipse cx="10" cy="13" rx="9.5" ry="14" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.8"/>
+      <path d="M0 1C-6 7 -5 18 0 21C5 18 6 7 0 1Z" fill="url(#orchidLipGrad)" stroke="#4A148C" stroke-width="0.9"/>
+      <circle cx="0" cy="0" r="3.5" fill="#311B92"/>
     </g>
   </svg>
 
   <div class="header-content">
     <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
     <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
-    <p style="font-size: 0.95rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
+    <p class="sub-office" style="font-size: 0.92rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
     <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
   </div>
 </header>
@@ -436,15 +494,14 @@
   <div class="card">
     <div class="card-header-wrap">
       <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน (แยกตามประเภทบุคลากร)</h2>
-      <!-- ไอคอนดอกกล้วยไม้ข้างหัวข้อฟอร์ม -->
       <svg class="orchid-icon-inline" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <ellipse cx="24" cy="11" rx="6.5" ry="9.5" fill="#9575CD"/>
-        <ellipse cx="12" cy="21" rx="9.5" ry="6.5" fill="#BA68C8"/>
-        <ellipse cx="36" cy="21" rx="9.5" ry="6.5" fill="#BA68C8"/>
-        <ellipse cx="16" cy="34" rx="7" ry="9" fill="#7E57C2"/>
-        <ellipse cx="32" cy="34" rx="7" ry="9" fill="#7E57C2"/>
-        <path d="M24 23C20.5 28 22 35 24 37C26 35 27.5 28 24 23Z" fill="#D4AC0D"/>
-        <circle cx="24" cy="22" r="3" fill="#4A148C"/>
+        <ellipse cx="24" cy="11" rx="6.5" ry="10.5" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+        <ellipse cx="11.5" cy="21" rx="10.5" ry="6.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.7"/>
+        <ellipse cx="36.5" cy="21" rx="10.5" ry="6.5" fill="url(#orchidPetalDeep)" stroke="#4A148C" stroke-width="0.7"/>
+        <ellipse cx="16" cy="34" rx="7" ry="9.5" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+        <ellipse cx="32" cy="34" rx="7" ry="9.5" fill="url(#orchidPetalLight)" stroke="#6A1B9A" stroke-width="0.7"/>
+        <path d="M24 23C20 28 21.5 35.5 24 37.5C26.5 35.5 28 28 24 23Z" fill="url(#orchidLipGrad)" stroke="#4A148C" stroke-width="0.8"/>
+        <circle cx="24" cy="22" r="3" fill="#311B92"/>
       </svg>
     </div>
 
