@@ -56,17 +56,6 @@
       color: #3A1C52;
     }
 
-    .badge-date {
-      display: inline-block;
-      margin-top: 0.6rem;
-      background-color: #FFFFFF;
-      border: 1.5px solid var(--accent-gold);
-      color: var(--primary-deep);
-      padding: 0.25rem 1.05rem;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
     /* แถบเส้นวิ่งตอนกำลังบันทึกข้อมูล */
     .running-bar-wrap {
       display: none;
@@ -212,15 +201,27 @@
 
     #statusMessage {
       display: none;
-      padding: 0.9rem 1rem;
-      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      margin-top: 1.1rem;
       text-align: center;
-      font-weight: 600;
-      font-size: 0.98rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
     }
 
-    .success { background-color: #EDE7F6; color: #4A148C; border: 1px solid #B39DDB; }
-    .error { background-color: #FADBD8; color: #78281F; border: 1px solid #F5B7B1; }
+    .success {
+      background: linear-gradient(135deg, #5B2C6F 0%, #4A148C 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 4px 12px rgba(74, 20, 140, 0.22);
+    }
+
+    .error {
+      background-color: #922B21;
+      color: #FFFFFF;
+      border: 2px solid #F5B7B1;
+      box-shadow: 0 4px 12px rgba(146, 43, 33, 0.22);
+    }
 
     /* โมดอลยืนยันการบันทึกข้อมูลซ้ำ */
     .modal-backdrop {
@@ -327,7 +328,7 @@
       }
 
       header {
-        padding: 0.85rem 0.6rem;
+        padding: 0.9rem 0.65rem;
         border-bottom-width: 2.5px;
       }
 
@@ -339,19 +340,13 @@
       }
 
       header p {
-        margin-top: 0.2rem;
+        margin-top: 0.22rem;
         font-size: 0.8rem;
         line-height: 1.3;
       }
 
       header .sub-office {
         display: none;
-      }
-
-      .badge-date {
-        margin-top: 0.4rem;
-        font-size: 0.78rem;
-        padding: 0.18rem 0.75rem;
       }
 
       .card {
@@ -391,6 +386,11 @@
         padding: 0.82rem;
         margin-top: 1rem;
       }
+
+      #statusMessage {
+        font-size: 0.95rem;
+        padding: 0.9rem;
+      }
     }
   </style>
 </head>
@@ -400,7 +400,6 @@
   <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
   <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
   <p class="sub-office" style="font-size: 0.92rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
-  <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
 </header>
 
 <!-- แถบเส้นวิ่งตอนกำลังบันทึกข้อมูล -->
@@ -589,7 +588,7 @@
     })
     .then(() => {
       statusMsg.className = "success";
-      statusMsg.innerText = `บันทึกข้อมูลของ ${payload.schoolName} เรียบร้อยแล้ว (รวม ${total.toLocaleString()} คน)`;
+      statusMsg.innerText = `✓ บันทึกข้อมูลของ ${payload.schoolName} เรียบร้อยแล้ว (รวม ${total.toLocaleString()} คน)`;
       statusMsg.style.display = "block";
       document.getElementById('surveyForm').reset();
       calculateTotal();
