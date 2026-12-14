@@ -67,6 +67,38 @@
       font-weight: 700;
     }
 
+    /* แถบเส้นวิ่งตอนกำลังบันทึกข้อมูล */
+    .running-bar-wrap {
+      display: none;
+      width: 100%;
+      height: 5px;
+      background-color: #E6DDF2;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .running-bar-wrap.active {
+      display: block;
+    }
+
+    .running-bar {
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, #7D5BA6 0%, #D4AC0D 50%, #633E91 100%);
+      position: absolute;
+      left: -45%;
+      animation: runningLine 1.15s infinite ease-in-out;
+    }
+
+    @keyframes runningLine {
+      0% {
+        left: -45%;
+      }
+      100% {
+        left: 105%;
+      }
+    }
+
     .container {
       width: 100%;
       max-width: 100%;
@@ -190,6 +222,96 @@
     .success { background-color: #EDE7F6; color: #4A148C; border: 1px solid #B39DDB; }
     .error { background-color: #FADBD8; color: #78281F; border: 1px solid #F5B7B1; }
 
+    /* โมดอลยืนยันการบันทึกข้อมูลซ้ำ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(34, 16, 48, 0.52);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background-color: #FFFFFF;
+      border-top: 4px solid var(--accent-gold);
+      border-bottom: 3px solid var(--primary-lavender);
+      box-shadow: 0 12px 32px rgba(34, 16, 48, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #F3ECFA 0%, #E5D8F5 100%);
+      padding: 0.95rem 1.2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    .modal-body {
+      padding: 1.2rem;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .modal-school-name {
+      margin-top: 0.5rem;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--accent-gold-soft);
+      border-left: 4px solid var(--accent-gold);
+      color: #6E5100;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0 1.2rem 1.2rem;
+    }
+
+    .btn-modal-cancel,
+    .btn-modal-confirm {
+      flex: 1;
+      padding: 0.78rem 0.9rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-modal-cancel {
+      background-color: #ECE6F4;
+      color: var(--primary-deep);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-modal-cancel:hover {
+      background-color: #DFD5EC;
+    }
+
+    .btn-modal-confirm {
+      background: linear-gradient(90deg, #7D5BA6 0%, #633E91 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-modal-confirm:hover {
+      background: linear-gradient(90deg, #6A4994 0%, #4E2E75 100%);
+    }
+
     footer {
       text-align: center;
       padding: 1.35rem 1rem;
@@ -281,6 +403,11 @@
   <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
 </header>
 
+<!-- แถบเส้นวิ่งตอนกำลังบันทึกข้อมูล -->
+<div id="runningBarWrap" class="running-bar-wrap" aria-hidden="true">
+  <div class="running-bar"></div>
+</div>
+
 <div class="container">
   <div class="card">
     <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน</h2>
@@ -350,6 +477,23 @@
   </div>
 </div>
 
+<!-- โมดอลแจ้งเตือนเมื่อมีการส่งข้อมูลซ้ำ -->
+<div id="duplicateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="duplicateModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="duplicateModalTitle" class="modal-title">แจ้งเตือนการบันทึกข้อมูลซ้ำ</h3>
+    </div>
+    <div class="modal-body">
+      <div>โรงเรียนนี้ได้ส่งข้อมูลเข้าระบบไว้แล้ว ต้องการบันทึกข้อมูลใหม่เพื่ออัปเดตแทนข้อมูลเดิมหรือไม่?</div>
+      <div id="modalSchoolName" class="modal-school-name"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="cancelDuplicateBtn" class="btn-modal-cancel">ยกเลิก</button>
+      <button type="button" id="confirmDuplicateBtn" class="btn-modal-confirm">ยืนยันบันทึกใหม่</button>
+    </div>
+  </div>
+</div>
+
 <footer>
   งานวันครู ประจำปี พ.ศ. 2570 | สหวิทยาเขตอันดามัน สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล
 </footer>
@@ -357,6 +501,7 @@
 <script>
   const GAS_URL = "https://script.google.com/macros/s/AKfycby6FR3BnG4K7mAGvFzlhMKmWDy05Fv7DUwG5Y1SQTOYof80w_lDA7MOCy59G4b9WB3hmA/exec";
   let submittedSchoolsSet = new Set();
+  let pendingPayload = null;
 
   function parseNumberInput(val) {
     if (val === null || val === undefined) return 0;
@@ -397,38 +542,42 @@
     }
   }
 
-  document.getElementById('surveyForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const schoolVal = document.getElementById('schoolName').value;
+  function openDuplicateModal(payload) {
+    pendingPayload = payload;
+    document.getElementById('modalSchoolName').innerText = payload.schoolName;
+    document.getElementById('duplicateModal').classList.add('active');
+  }
 
-    if (submittedSchoolsSet.has(schoolVal)) {
-      const ok = confirm(`"${schoolVal}" ได้ส่งข้อมูลเข้าระบบแล้ว\nต้องการยืนยันการบันทึกข้อมูลใหม่เพื่ออัปเดตแทนข้อมูลเดิมใช่หรือไม่?`);
-      if (!ok) return;
+  function closeDuplicateModal() {
+    pendingPayload = null;
+    document.getElementById('duplicateModal').classList.remove('active');
+  }
+
+  document.getElementById('cancelDuplicateBtn').addEventListener('click', closeDuplicateModal);
+
+  document.getElementById('confirmDuplicateBtn').addEventListener('click', function() {
+    if (!pendingPayload) return;
+    const payloadToSend = pendingPayload;
+    closeDuplicateModal();
+    sendSurveyData(payloadToSend);
+  });
+
+  document.getElementById('duplicateModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeDuplicateModal();
     }
+  });
 
+  function sendSurveyData(payload) {
     const btn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMessage');
-
-    const d = parseNumberInput(document.getElementById('director').value);
-    const dep = parseNumberInput(document.getElementById('deputy').value);
-    const t = parseNumberInput(document.getElementById('teacher').value);
-    const g = parseNumberInput(document.getElementById('govEmp').value);
-    const c = parseNumberInput(document.getElementById('contract').value);
-    const total = d + dep + t + g + c;
+    const runningBar = document.getElementById('runningBarWrap');
+    const total = payload.director + payload.deputy + payload.teacher + payload.govEmp + payload.contract;
 
     btn.disabled = true;
     btn.innerText = "กำลังบันทึกข้อมูล...";
     statusMsg.style.display = "none";
-
-    const payload = {
-      schoolName: schoolVal,
-      director: d,
-      deputy: dep,
-      teacher: t,
-      govEmp: g,
-      contract: c,
-      coordinator: document.getElementById('coordinator').value
-    };
+    runningBar.classList.add('active');
 
     fetch(GAS_URL, {
       method: "POST",
@@ -454,9 +603,38 @@
       console.error(err);
     })
     .finally(() => {
+      runningBar.classList.remove('active');
       btn.disabled = false;
       btn.innerText = "บันทึกข้อมูลเข้าสู่ระบบ";
     });
+  }
+
+  document.getElementById('surveyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const schoolVal = document.getElementById('schoolName').value;
+
+    const d = parseNumberInput(document.getElementById('director').value);
+    const dep = parseNumberInput(document.getElementById('deputy').value);
+    const t = parseNumberInput(document.getElementById('teacher').value);
+    const g = parseNumberInput(document.getElementById('govEmp').value);
+    const c = parseNumberInput(document.getElementById('contract').value);
+
+    const payload = {
+      schoolName: schoolVal,
+      director: d,
+      deputy: dep,
+      teacher: t,
+      govEmp: g,
+      contract: c,
+      coordinator: document.getElementById('coordinator').value
+    };
+
+    if (submittedSchoolsSet.has(schoolVal)) {
+      openDuplicateModal(payload);
+      return;
+    }
+
+    sendSurveyData(payload);
   });
 
   function loadSubmittedSchools() {
