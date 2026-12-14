@@ -116,12 +116,25 @@
       border-radius: 6px;
       font-size: 1rem;
       transition: border-color 0.2s;
+      background-color: #FFFFFF;
     }
 
     select:focus, input:focus {
       outline: none;
       border-color: var(--primary-light);
       box-shadow: 0 0 0 3px rgba(30, 132, 73, 0.15);
+    }
+
+    .submitted-alert {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      background-color: #FEF9E7;
+      border: 1px solid #F7DC6F;
+      color: #7D6608;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
     .total-box {
@@ -218,6 +231,17 @@
       color: var(--primary-dark);
     }
 
+    .badge-done {
+      display: inline-block;
+      background-color: #D4EFDF;
+      color: #145A32;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 12px;
+      margin-left: 0.4rem;
+      font-weight: 600;
+    }
+
     #statusMessage {
       display: none;
       padding: 1rem;
@@ -255,7 +279,7 @@
       <div class="form-grid">
         <div class="form-group full-width">
           <label for="schoolName">ชื่อโรงเรียน (สหวิทยาเขตอันดามัน) *</label>
-          <select id="schoolName" required>
+          <select id="schoolName" required onchange="checkSubmittedSchool()">
             <option value="">-- กรุณาเลือกโรงเรียน --</option>
             <option value="โรงเรียนพิมานพิทยาสรรค์">โรงเรียนพิมานพิทยาสรรค์</option>
             <option value="โรงเรียนสตูลวิทยา">โรงเรียนสตูลวิทยา</option>
@@ -267,9 +291,12 @@
             <option value="โรงเรียนควนกาหลงวิทยาคม นิคมวัฒนา">โรงเรียนควนกาหลงวิทยาคม นิคมวัฒนา</option>
             <option value="โรงเรียนทุ่งหว้าวรวิทย์">โรงเรียนทุ่งหว้าวรวิทย์</option>
             <option value="โรงเรียนสาครพิทยาคาร">โรงเรียนสาครพิทยาคาร</option>
-            <option value="โโรงเรียนท่าศิลาบำรุงราษฎร์">โรงเรียนท่าศิลาบำรุงราษฎร์</option>
+            <option value="โรงเรียนท่าศิลาบำรุงราษฎร์">โรงเรียนท่าศิลาบำรุงราษฎร์</option>
             <option value="โรงเรียนปาล์มพัฒนวิทย์">โรงเรียนปาล์มพัฒนวิทย์</option>
           </select>
+          <div id="submittedAlert" class="submitted-alert">
+            โรงเรียนนี้ส่งข้อมูลเข้าระบบแล้ว หากกดบันทึกอีกครั้ง ระบบจะอัปเดตข้อมูลล่าสุดแทนข้อมูลเดิม
+          </div>
         </div>
 
         <div class="form-group">
@@ -308,7 +335,7 @@
         <span><span id="totalDisplay" class="total-number">0</span> คน</span>
       </div>
 
-      <p class="note-text">* หมายเหตุ: หากโรงเรียนบันทึกข้อมูลซ้ำ ระบบจะอัปเดตข้อมูลล่าสุดของโรงเรียนนั้นให้โดยอัตโนมัติ</p>
+      <p class="note-text">* โรงเรียนที่บันทึกข้อมูลแล้วจะมีเครื่องหมาย ✓ (ส่งข้อมูลแล้ว) ต่อท้ายชื่อในรายการเลือก และหากส่งซ้ำระบบจะอัปเดตข้อมูลล่าสุดให้</p>
 
       <button type="submit" id="submitBtn" class="btn-submit">บันทึกข้อมูลเข้าสู่ระบบ</button>
       <div id="statusMessage"></div>
@@ -344,8 +371,9 @@
 </footer>
 
 <script>
-  // นำ Web App URL ที่ได้จาก Google Apps Script มาวางที่นี่
+  // Web App URL ของ Google Apps Script
   const GAS_URL = "https://script.google.com/macros/s/AKfycby6FR3BnG4K7mAGvFzlhMKmWDy05Fv7DUwG5Y1SQTOYof80w_lDA7MOCy59G4b9WB3hmA/exec";
+  let submittedSchoolsSet = new Set();
 
   function calculateTotal() {
     const d = Number(document.getElementById('director').value) || 0;
@@ -356,8 +384,38 @@
     document.getElementById('totalDisplay').innerText = (d + dep + t + g + c).toLocaleString();
   }
 
+  function updateSchoolDropdownLabels() {
+    const selectEl = document.getElementById('schoolName');
+    Array.from(selectEl.options).forEach(opt => {
+      if (!opt.value) return;
+      if (submittedSchoolsSet.has(opt.value)) {
+        opt.text = `${opt.value} ✓ (ส่งข้อมูลแล้ว)`;
+      } else {
+        opt.text = opt.value;
+      }
+    });
+    checkSubmittedSchool();
+  }
+
+  function checkSubmittedSchool() {
+    const selectedSchool = document.getElementById('schoolName').value;
+    const alertBox = document.getElementById('submittedAlert');
+    if (selectedSchool && submittedSchoolsSet.has(selectedSchool)) {
+      alertBox.style.display = "block";
+    } else {
+      alertBox.style.display = "none";
+    }
+  }
+
   document.getElementById('surveyForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    const schoolVal = document.getElementById('schoolName').value;
+
+    if (submittedSchoolsSet.has(schoolVal)) {
+      const ok = confirm(`"${schoolVal}" ได้ส่งข้อมูลเข้าระบบแล้ว\nต้องการยืนยันการบันทึกข้อมูลใหม่เพื่ออัปเดตแทนข้อมูลเดิมใช่หรือไม่?`);
+      if (!ok) return;
+    }
+
     const btn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMessage');
 
@@ -366,7 +424,7 @@
     statusMsg.style.display = "none";
 
     const payload = {
-      schoolName: document.getElementById('schoolName').value,
+      schoolName: schoolVal,
       director: document.getElementById('director').value,
       deputy: document.getElementById('deputy').value,
       teacher: document.getElementById('teacher').value,
@@ -387,6 +445,7 @@
         statusMsg.style.display = "block";
         document.getElementById('surveyForm').reset();
         calculateTotal();
+        checkSubmittedSchool();
         loadSummaryData();
       } else {
         throw new Error(data.message);
@@ -405,22 +464,27 @@
   });
 
   function loadSummaryData() {
-    if (GAS_URL === "YOUR_GAS_WEB_APP_URL") return;
+    if (!GAS_URL || GAS_URL === "YOUR_GAS_WEB_APP_URL") return;
 
     fetch(GAS_URL)
       .then(res => res.json())
       .then(res => {
         const tbody = document.getElementById('tableBody');
         tbody.innerHTML = "";
+        submittedSchoolsSet = new Set();
 
         if (!res.data || res.data.length === 0) {
           tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">ยังไม่มีโรงเรียนบันทึกข้อมูล</td></tr>`;
+          updateSchoolDropdownLabels();
           return;
         }
 
         let sumD = 0, sumDep = 0, sumT = 0, sumG = 0, sumC = 0, sumAll = 0;
 
         res.data.forEach(item => {
+          const cleanName = String(item.schoolName).trim();
+          submittedSchoolsSet.add(cleanName);
+
           sumD += Number(item.director);
           sumDep += Number(item.deputy);
           sumT += Number(item.teacher);
@@ -430,7 +494,7 @@
 
           tbody.innerHTML += `
             <tr>
-              <td>${item.schoolName}</td>
+              <td>${cleanName} <span class="badge-done">✓ ส่งแล้ว</span></td>
               <td>${item.director}</td>
               <td>${item.deputy}</td>
               <td>${item.teacher}</td>
@@ -452,6 +516,8 @@
             <td>${sumAll.toLocaleString()}</td>
           </tr>
         `;
+
+        updateSchoolDropdownLabels();
       })
       .catch(err => {
         console.error("Error loading data:", err);
