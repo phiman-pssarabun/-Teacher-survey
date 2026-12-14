@@ -64,7 +64,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 900px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
@@ -185,63 +185,6 @@
       margin-top: 0.5rem;
     }
 
-    /* ตารางสรุปข้อมูล */
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th {
-      background-color: var(--primary-dark);
-      color: #FFFFFF;
-      padding: 0.75rem 0.5rem;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    th:first-child {
-      text-align: left;
-      padding-left: 1rem;
-    }
-
-    td {
-      padding: 0.7rem 0.5rem;
-      border-bottom: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    td:first-child {
-      text-align: left;
-      padding-left: 1rem;
-      font-weight: 600;
-    }
-
-    tr:nth-child(even) {
-      background-color: #F8F9F9;
-    }
-
-    tr.summary-row {
-      background-color: #E9F7EF;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .badge-done {
-      display: inline-block;
-      background-color: #D4EFDF;
-      color: #145A32;
-      font-size: 0.8rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 12px;
-      margin-left: 0.4rem;
-      font-weight: 600;
-    }
-
     #statusMessage {
       display: none;
       padding: 1rem;
@@ -335,34 +278,11 @@
         <span><span id="totalDisplay" class="total-number">0</span> คน</span>
       </div>
 
-      <p class="note-text">* โรงเรียนที่บันทึกข้อมูลแล้วจะมีเครื่องหมาย ✓ (ส่งข้อมูลแล้ว) ต่อท้ายชื่อในรายการเลือก และหากส่งซ้ำระบบจะอัปเดตข้อมูลล่าสุดให้</p>
+      <p class="note-text">* โรงเรียนที่บันทึกข้อมูลแล้วจะมีเครื่องหมาย ✓ (ส่งข้อมูลแล้ว) ต่อท้ายชื่อในรายการเลือก และระบบจะสรุปยอดรวมทั้งหมดในชีทโดยอัตโนมัติ</p>
 
       <button type="submit" id="submitBtn" class="btn-submit">บันทึกข้อมูลเข้าสู่ระบบ</button>
       <div id="statusMessage"></div>
     </form>
-  </div>
-
-  <!-- ตารางสรุปยอด Real-time -->
-  <div class="card">
-    <h2 class="card-title">สรุปยอดผู้เข้าร่วมงานแบบเรียลไทม์ (จำแนกรายโรงเรียน)</h2>
-    <div class="table-responsive">
-      <table id="summaryTable">
-        <thead>
-          <tr>
-            <th>โรงเรียน</th>
-            <th>ผอ.</th>
-            <th>รอง ผอ.</th>
-            <th>ข้าราชการครู</th>
-            <th>พนักงานราชการ</th>
-            <th>ครูอัตราจ้าง</th>
-            <th>รวม (คน)</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <tr><td colspan="7" style="text-align:center;">กำลังโหลดข้อมูล...</td></tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 </div>
 
@@ -446,7 +366,7 @@
         document.getElementById('surveyForm').reset();
         calculateTotal();
         checkSubmittedSchool();
-        loadSummaryData();
+        loadSubmittedSchools();
       } else {
         throw new Error(data.message);
       }
@@ -463,69 +383,28 @@
     });
   });
 
-  function loadSummaryData() {
+  function loadSubmittedSchools() {
     if (!GAS_URL || GAS_URL === "YOUR_GAS_WEB_APP_URL") return;
 
     fetch(GAS_URL)
       .then(res => res.json())
       .then(res => {
-        const tbody = document.getElementById('tableBody');
-        tbody.innerHTML = "";
         submittedSchoolsSet = new Set();
-
-        if (!res.data || res.data.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">ยังไม่มีโรงเรียนบันทึกข้อมูล</td></tr>`;
-          updateSchoolDropdownLabels();
-          return;
+        if (res.data && Array.isArray(res.data)) {
+          res.data.forEach(item => {
+            if (item.schoolName) {
+              submittedSchoolsSet.add(String(item.schoolName).trim());
+            }
+          });
         }
-
-        let sumD = 0, sumDep = 0, sumT = 0, sumG = 0, sumC = 0, sumAll = 0;
-
-        res.data.forEach(item => {
-          const cleanName = String(item.schoolName).trim();
-          submittedSchoolsSet.add(cleanName);
-
-          sumD += Number(item.director);
-          sumDep += Number(item.deputy);
-          sumT += Number(item.teacher);
-          sumG += Number(item.govEmp);
-          sumC += Number(item.contract);
-          sumAll += Number(item.total);
-
-          tbody.innerHTML += `
-            <tr>
-              <td>${cleanName} <span class="badge-done">✓ ส่งแล้ว</span></td>
-              <td>${item.director}</td>
-              <td>${item.deputy}</td>
-              <td>${item.teacher}</td>
-              <td>${item.govEmp}</td>
-              <td>${item.contract}</td>
-              <td><strong>${item.total}</strong></td>
-            </tr>
-          `;
-        });
-
-        tbody.innerHTML += `
-          <tr class="summary-row">
-            <td>รวมทั้งสิ้น (${res.data.length} โรงเรียน)</td>
-            <td>${sumD.toLocaleString()}</td>
-            <td>${sumDep.toLocaleString()}</td>
-            <td>${sumT.toLocaleString()}</td>
-            <td>${sumG.toLocaleString()}</td>
-            <td>${sumC.toLocaleString()}</td>
-            <td>${sumAll.toLocaleString()}</td>
-          </tr>
-        `;
-
         updateSchoolDropdownLabels();
       })
       .catch(err => {
-        console.error("Error loading data:", err);
+        console.error("Error loading submitted schools:", err);
       });
   }
 
-  // โหลดข้อมูลสรุปทันทีเมื่อเปิดหน้าเว็บ
-  window.onload = loadSummaryData;
+  window.onload = loadSubmittedSchools;
 </script>
 
 </body>
