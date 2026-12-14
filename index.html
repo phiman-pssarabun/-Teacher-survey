@@ -13,12 +13,13 @@
       --accent-gold: #D4AC0D;
       --bg-light: #F4F7F5;
       --text-dark: #1C2833;
-      --border-color: #D5DBDB;
+      --border-color: #CBD5D0;
     }
 
     * {
       box-sizing: border-box;
       font-family: 'Sarabun', sans-serif;
+      border-radius: 0 !important;
     }
 
     body {
@@ -27,71 +28,69 @@
       background-color: var(--bg-light);
       color: var(--text-dark);
       line-height: 1.6;
+      font-size: 16px;
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
       color: #FFFFFF;
-      padding: 2rem 1rem;
+      padding: 1.75rem 1.25rem;
       text-align: center;
       border-bottom: 4px solid var(--accent-gold);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.6rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      line-height: 1.4;
     }
 
     header p {
-      margin: 0.5rem 0 0;
-      font-size: 1.05rem;
+      margin: 0.4rem 0 0;
+      font-size: 1rem;
       color: #E8F8F5;
     }
 
     .badge-date {
       display: inline-block;
       margin-top: 0.8rem;
-      background-color: rgba(255, 255, 255, 0.15);
+      background-color: rgba(255, 255, 255, 0.14);
       border: 1px solid var(--accent-gold);
       color: #F9E79F;
-      padding: 0.3rem 1rem;
-      border-radius: 20px;
+      padding: 0.35rem 1.1rem;
       font-size: 0.95rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
     }
 
     .card {
       background: #FFFFFF;
-      border-radius: 10px;
-      padding: 2rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      width: 100%;
+      padding: 1.5rem 1.25rem 2rem;
       border-top: 4px solid var(--primary-main);
-      margin-bottom: 2rem;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--primary-dark);
       margin-top: 0;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
       border-bottom: 1px solid var(--border-color);
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.2rem;
+      gap: 1.15rem;
     }
 
     .form-group {
@@ -107,67 +106,63 @@
       font-weight: 600;
       margin-bottom: 0.4rem;
       color: var(--primary-dark);
-      font-size: 0.95rem;
-    }
-
-    select, input[type="number"], input[type="text"] {
-      padding: 0.7rem 0.9rem;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
       font-size: 1rem;
-      transition: border-color 0.2s;
-      background-color: #FFFFFF;
     }
 
-    select:focus, input:focus {
+    select, input[type="text"] {
+      padding: 0.78rem 0.9rem;
+      border: 1px solid var(--border-color);
+      font-size: 1rem;
+      background-color: #FFFFFF;
+      color: var(--text-dark);
+      width: 100%;
+    }
+
+    select:focus, input[type="text"]:focus {
       outline: none;
       border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(30, 132, 73, 0.15);
+      box-shadow: inset 0 0 0 1px var(--primary-light);
     }
 
     .submitted-alert {
       display: none;
-      margin-top: 0.6rem;
-      padding: 0.65rem 0.9rem;
-      border-radius: 6px;
+      margin-top: 0.55rem;
+      padding: 0.7rem 0.9rem;
       background-color: #FEF9E7;
-      border: 1px solid #F7DC6F;
+      border-left: 4px solid #D4AC0D;
       color: #7D6608;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 600;
     }
 
     .total-box {
       background-color: #E9F7EF;
       border: 1px solid #A9DFBF;
-      border-radius: 8px;
-      padding: 1rem 1.5rem;
+      padding: 1rem 1.15rem;
       margin-top: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
       color: var(--primary-dark);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
     }
 
     .total-number {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--primary-light);
     }
 
     .btn-submit {
       width: 100%;
-      margin-top: 1.5rem;
-      padding: 0.9rem;
+      margin-top: 1.25rem;
+      padding: 0.95rem 1rem;
       background-color: var(--primary-main);
       color: #FFFFFF;
       border: none;
-      border-radius: 6px;
       font-size: 1.1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.2s;
     }
 
     .btn-submit:hover {
@@ -179,19 +174,13 @@
       cursor: not-allowed;
     }
 
-    .note-text {
-      font-size: 0.85rem;
-      color: #566573;
-      margin-top: 0.5rem;
-    }
-
     #statusMessage {
       display: none;
-      padding: 1rem;
-      border-radius: 6px;
+      padding: 0.95rem 1rem;
       margin-top: 1rem;
       text-align: center;
       font-weight: 600;
+      font-size: 1rem;
     }
 
     .success { background-color: #D4EFDF; color: #145A32; border: 1px solid #A9DFBF; }
@@ -199,9 +188,65 @@
 
     footer {
       text-align: center;
-      padding: 1.5rem;
+      padding: 1.5rem 1rem;
       color: #566573;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      background-color: #E8EEEB;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+      }
+
+      header {
+        padding: 1.4rem 1rem;
+      }
+
+      header h1 {
+        font-size: 1.25rem;
+      }
+
+      header p {
+        font-size: 0.95rem;
+      }
+
+      .badge-date {
+        font-size: 0.88rem;
+        padding: 0.3rem 0.9rem;
+      }
+
+      .card {
+        padding: 1.25rem 1rem 1.75rem;
+      }
+
+      .card-title {
+        font-size: 1.1rem;
+      }
+
+      label {
+        font-size: 0.95rem;
+      }
+
+      select, input[type="text"] {
+        font-size: 1rem;
+        padding: 0.72rem 0.8rem;
+      }
+
+      .total-box {
+        font-size: 1rem;
+        padding: 0.9rem 1rem;
+      }
+
+      .total-number {
+        font-size: 1.3rem;
+      }
+
+      .btn-submit {
+        font-size: 1.05rem;
+        padding: 0.9rem;
+      }
     }
   </style>
 </head>
@@ -210,12 +255,11 @@
 <header>
   <h1>ระบบสำรวจจำนวนผู้บริหาร ครู และบุคลากรทางการศึกษา</h1>
   <p>เข้าร่วมงานวันครู ประจำปี 2570 | สหวิทยาเขตอันดามัน</p>
-  <p style="font-size: 0.95rem; opacity: 0.9;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
+  <p style="font-size: 0.95rem; opacity: 0.92;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาสงขลา สตูล</p>
   <div class="badge-date">วันเสาร์ที่ 16 มกราคม พ.ศ. 2570</div>
 </header>
 
 <div class="container">
-  <!-- แบบฟอร์มบันทึกข้อมูล -->
   <div class="card">
     <h2 class="card-title">แบบบันทึกข้อมูลจำนวนผู้เข้าร่วมงาน (แยกตามประเภทบุคลากร)</h2>
     <form id="surveyForm">
@@ -244,27 +288,27 @@
 
         <div class="form-group">
           <label for="director">ผู้อำนวยการ (คน)</label>
-          <input type="number" id="director" min="0" value="0" oninput="calculateTotal()" required>
+          <input type="text" id="director" inputmode="numeric" placeholder="กรอกจำนวน" oninput="calculateTotal()">
         </div>
 
         <div class="form-group">
           <label for="deputy">รองผู้อำนวยการ (คน)</label>
-          <input type="number" id="deputy" min="0" value="0" oninput="calculateTotal()" required>
+          <input type="text" id="deputy" inputmode="numeric" placeholder="กรอกจำนวน" oninput="calculateTotal()">
         </div>
 
         <div class="form-group">
           <label for="teacher">ข้าราชการครู (คน)</label>
-          <input type="number" id="teacher" min="0" value="0" oninput="calculateTotal()" required>
+          <input type="text" id="teacher" inputmode="numeric" placeholder="กรอกจำนวน" oninput="calculateTotal()">
         </div>
 
         <div class="form-group">
           <label for="govEmp">พนักงานราชการ (คน)</label>
-          <input type="number" id="govEmp" min="0" value="0" oninput="calculateTotal()" required>
+          <input type="text" id="govEmp" inputmode="numeric" placeholder="กรอกจำนวน" oninput="calculateTotal()">
         </div>
 
         <div class="form-group">
           <label for="contract">ครูอัตราจ้าง (ครูไทย) (คน)</label>
-          <input type="number" id="contract" min="0" value="0" oninput="calculateTotal()" required>
+          <input type="text" id="contract" inputmode="numeric" placeholder="กรอกจำนวน" oninput="calculateTotal()">
         </div>
 
         <div class="form-group">
@@ -278,8 +322,6 @@
         <span><span id="totalDisplay" class="total-number">0</span> คน</span>
       </div>
 
-      <p class="note-text">* โรงเรียนที่บันทึกข้อมูลแล้วจะมีเครื่องหมาย ✓ (ส่งข้อมูลแล้ว) ต่อท้ายชื่อในรายการเลือก และระบบจะสรุปยอดรวมทั้งหมดในชีทโดยอัตโนมัติ</p>
-
       <button type="submit" id="submitBtn" class="btn-submit">บันทึกข้อมูลเข้าสู่ระบบ</button>
       <div id="statusMessage"></div>
     </form>
@@ -291,16 +333,22 @@
 </footer>
 
 <script>
-  // Web App URL ของ Google Apps Script
   const GAS_URL = "https://script.google.com/macros/s/AKfycby6FR3BnG4K7mAGvFzlhMKmWDy05Fv7DUwG5Y1SQTOYof80w_lDA7MOCy59G4b9WB3hmA/exec";
   let submittedSchoolsSet = new Set();
 
+  function parseNumberInput(val) {
+    if (val === null || val === undefined) return 0;
+    const cleaned = String(val).replace(/[^0-9.-]/g, "").trim();
+    const num = Number(cleaned);
+    return isNaN(num) ? 0 : num;
+  }
+
   function calculateTotal() {
-    const d = Number(document.getElementById('director').value) || 0;
-    const dep = Number(document.getElementById('deputy').value) || 0;
-    const t = Number(document.getElementById('teacher').value) || 0;
-    const g = Number(document.getElementById('govEmp').value) || 0;
-    const c = Number(document.getElementById('contract').value) || 0;
+    const d = parseNumberInput(document.getElementById('director').value);
+    const dep = parseNumberInput(document.getElementById('deputy').value);
+    const t = parseNumberInput(document.getElementById('teacher').value);
+    const g = parseNumberInput(document.getElementById('govEmp').value);
+    const c = parseNumberInput(document.getElementById('contract').value);
     document.getElementById('totalDisplay').innerText = (d + dep + t + g + c).toLocaleString();
   }
 
@@ -345,11 +393,11 @@
 
     const payload = {
       schoolName: schoolVal,
-      director: document.getElementById('director').value,
-      deputy: document.getElementById('deputy').value,
-      teacher: document.getElementById('teacher').value,
-      govEmp: document.getElementById('govEmp').value,
-      contract: document.getElementById('contract').value,
+      director: parseNumberInput(document.getElementById('director').value),
+      deputy: parseNumberInput(document.getElementById('deputy').value),
+      teacher: parseNumberInput(document.getElementById('teacher').value),
+      govEmp: parseNumberInput(document.getElementById('govEmp').value),
+      contract: parseNumberInput(document.getElementById('contract').value),
       coordinator: document.getElementById('coordinator').value
     };
 
